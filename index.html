@@ -97,6 +97,16 @@ dialog[open]{animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
 footer{padding:20px 20px 70px;font-family:var(--hand);font-size:1.5rem}
 .rsvp{display:inline-block;margin-top:22px;font:700 2rem var(--hand);padding:10px 34px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .2s,box-shadow .2s}
 .rsvp:hover,.rsvp:focus-visible{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
+.cd div{background:var(--accent);color:#fff;border-radius:12px;padding:8px 2px 6px;border:2px solid var(--ink)}
+.cd b{display:block;font:700 1.9rem/1 var(--hand)}
+.cd span{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.cdmsg{font-family:var(--hand);font-size:1.7rem;color:var(--accent-t);margin:10px 0}
+.det{list-style:none;padding:0;margin:18px 0;text-align:left}
+.det li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dotted var(--soft)}
+.det .ic{font-size:1.5rem;line-height:1.2}
+.det small{display:block;font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-t)}
+.det em{font-style:normal;color:#5b5346;font-size:.92rem}
 #sheet{width:min(94vw,520px);max-height:90vh}
 #sheet .m{padding:28px 22px 26px}
 .mom{margin:28px 0 8px}
@@ -391,6 +401,39 @@ const GIFTS={
 const sheet=$('sheet');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sheetBtns=()=>'<div class="btns"><button class="btn alt" data-close>Cerrar</button></div>';
+/* ✏️ PARADA 2 · EL ANTOJO: la boda */
+const WEDDING={
+ title:'¡Nos casamos! 💍',
+ intro:'El día más esperado llegó… bueno, casi. Esto es todo lo que tenés que saber para acompañarnos.',
+ date:'2027-03-27T18:00:00-03:00', /* hora de inicio de la ceremonia (Argentina, UTC-3) */
+ when:'Sábado 27 de marzo de 2027',
+ arrive:'17:45 hs',
+ start:'18:00 hs',
+ place:'La Lonja',
+ addr:'Chile 1963, La Lonja, Pilar, Buenos Aires',
+ dress:'Elegante',
+ note:'Te pedimos llegar a las 17:45 hs para recibirte con calma: la ceremonia empieza a las 18:00 hs en punto. ✨'
+};
+let cdTimer=null;
+function cdTick(){
+ const box=$('cd');if(!box){clearInterval(cdTimer);return}
+ let d=new Date(WEDDING.date)-Date.now();
+ if(d<=0){box.outerHTML='<div id="cd" class="cdmsg">¡Llegó el gran día! 🎉</div>';clearInterval(cdTimer);return}
+ const n=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];
+ box.querySelectorAll('b').forEach((b,i)=>b.textContent=String(n[i]).padStart(2,'0'));
+}
+function weddingHTML(){
+ const q=encodeURIComponent(WEDDING.addr);
+ return `<div class="step">Parada 2 · El Antojo</div><h2>${esc(WEDDING.title)}</h2><p>${esc(WEDDING.intro)}</p>`+
+ `<div class="when">${esc(WEDDING.when)}</div>`+
+ `<div class="cd" id="cd" role="timer" aria-label="Cuenta regresiva para la boda"><div><b>--</b><span>días</span></div><div><b>--</b><span>horas</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>seg</span></div></div>`+
+ `<ul class="det">`+
+ `<li><span class="ic">🕔</span><div><small>Hora</small>Recepción ${esc(WEDDING.arrive)}<br><em>Ceremonia y comienzo de la fiesta: ${esc(WEDDING.start)}</em></div></li>`+
+ `<li><span class="ic">📍</span><div><small>Dirección</small>${esc(WEDDING.addr)}</div></li>`+
+ `<li><span class="ic">👗</span><div><small>Vestimenta</small>${esc(WEDDING.dress)} 🤵👗</div></li>`+
+ `</ul><p>${esc(WEDDING.note)}</p>`+
+ `<div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">📍 Google Maps</a><a class="btn" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">🚗 Waze</a></div>`+sheetBtns();
+}
 function storyHTML(){
  return `<div class="step">Parada 1 · Baldini</div><h2>${esc(STORY.title)}</h2><p>${esc(STORY.intro)}</p>`+
   STORY.moments.map((m,i)=>`<section class="mom">${(m.photos||[]).map((ph,j)=>`<figure class="pol" style="--r:${(i+j)%2?2.5:-2.5}deg"><img src="${esc(ph)}" alt="${esc(m.title)}" loading="lazy"></figure>`).join('')}<div class="when">${esc(m.when)}</div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></section>`).join('')+
@@ -416,6 +459,7 @@ function open(i){
   const s=STOPS[i];
   if(i===0){openSheet(storyHTML());return}
   if(i===2){openSheet(giftsHTML());return}
+  if(i===1){openSheet(weddingHTML());cdTick();clearInterval(cdTimer);cdTimer=setInterval(cdTick,1000);return}
   if(!USE_MODAL){location.href=s.page;return}
   $('ds').textContent=s.step;$('dt').textContent=s.name;$('dd').textContent=s.desc;
   $('dl').style.display=/TU-URL/.test(s.page)?'none':'';$('dh').textContent=s.time;$('da').textContent=s.addr;$('dl').href=s.page;$('dm').href=s.maps;
