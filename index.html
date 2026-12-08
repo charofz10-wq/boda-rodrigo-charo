@@ -34,7 +34,29 @@ svg.map{width:100%;height:auto;display:block;overflow:visible}
 .road{fill:none;stroke:var(--ink);stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
 .center{fill:none;stroke:var(--paper);stroke-width:2.6;stroke-dasharray:10 9;stroke-linejoin:round}
 .route{fill:none;stroke:#fff;stroke-width:44;stroke-linecap:butt;stroke-linejoin:round}
-.walker{fill:var(--accent-t);stroke:var(--paper);stroke-width:3;pointer-events:none;transition:opacity .3s}
+.walker{pointer-events:none;transition:opacity .3s}
+/* caricaturas */
+.fk,.fi,.fa{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fk{fill:var(--paper)}.fi{fill:var(--ink)}.fa{fill:var(--accent)}
+.ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arm{stroke-width:5}
+.lp{fill:none;stroke:var(--paper);stroke-width:1.1;stroke-linecap:round}
+.ey{fill:var(--ink);stroke:none}.mo{fill:var(--ink);stroke:none}.bl{fill:var(--accent);opacity:.55;stroke:none}
+.lg{transform-box:fill-box;transform-origin:50% 0}
+.lA{animation:stepA .5s ease-in-out infinite alternate}.lB{animation:stepB .5s ease-in-out infinite alternate}
+.wk{animation:wbob .5s ease-in-out infinite alternate}
+.hrtb{transform-box:fill-box;transform-origin:center;animation:beat .9s ease-in-out infinite}
+.walker .lg,.walker .wk,.walker .hrtb{animation-play-state:paused}
+.walker.go .lg,.walker.go .wk,.walker.go .hrtb{animation-play-state:running}
+@keyframes stepA{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes stepB{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+@keyframes wbob{from{transform:translateY(0)}to{transform:translateY(-1.8px)}}
+@keyframes beat{50%{transform:scale(1.25)}}
+.hdL,.hdR{transform-box:fill-box;transform-origin:50% 100%}
+.hdL{animation:nomL .8s ease-in-out infinite alternate}.hdR{animation:nomR .8s ease-in-out .4s infinite alternate}
+@keyframes nomL{to{transform:rotate(5deg)}}@keyframes nomR{to{transform:rotate(-5deg)}}
+.scene{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.55);transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
+.stop.on .scene{transform:scale(1)}
 /* paradas */
 .stop{cursor:pointer;outline:none;opacity:.35;transition:opacity .5s}
 .stop.on{opacity:1}
@@ -117,6 +139,29 @@ footer{padding:20px 20px 60px;font-family:var(--hand);font-size:1.5rem}
     <symbol id="pine" viewBox="0 0 28 46"><g class="ink"><path d="M14 2L6 16h4L3 30h6L2 42h24l-7-12h6l-7-14h4z"/><path d="M14 42v4"/></g></symbol>
     <symbol id="bush" viewBox="0 0 36 22"><g class="ink"><path d="M2 21c-2-8 4-12 9-9 1-6 10-8 13-2 6-3 12 2 10 11z"/><path d="M12 21c1-4 4-5 6-4M22 21c0-3 2-4 4-4"/></g></symbol>
     <symbol id="flower" viewBox="0 0 18 30"><g class="ink"><path d="M9 29V12M9 24c-4 0-6-3-6-6 4 0 6 2 6 6zM9 20c4 0 6-3 6-6-4 0-6 2-6 6z"/><circle cx="9" cy="8" r="3"/><path d="M9 1.500V4M9 12v1M2.500 8H5M13 8h2.500M4.500 3.500l2 2M13.500 3.500l-2 2"/></g></symbol>
+    <symbol id="hrt" viewBox="-10 -10 20 20"><path d="M0 8C-14 -2-8 -11 0 -4C8 -11 14 -2 0 8z" style="fill:var(--accent)"/></symbol>
+    <symbol id="spk" viewBox="-7 -7 14 14"><path d="M0-6L1.500-1.500L6 0L1.500 1.500L0 6L-1.500 1.500L-6 0L-1.500-1.500z" style="fill:var(--accent)"/></symbol>
+    <!-- ✏️ CARICATURA: Rodrigo y Charo comiendo un sándwich de milanesa (se usa en cada parada) -->
+    <symbol id="eat" viewBox="-44 -30 88 60">
+      <path class="fi" d="M-40 28C-40 12-34 6-26 6S-14 12-14 28z"/><path class="lp" d="M-37 16h20M-39 23h24"/>
+      <path class="fi" d="M40 28C40 12 34 6 26 6S14 12 14 28z"/><path class="lp" d="M37 16H17M39 23H15"/>
+      <g class="hdL"><circle class="fk" cx="-27" cy="-6" r="10"/>
+        <path class="fi" d="M-37.500 -6C-38 -19-16 -19-16.500 -6C-18 -11-23 -13-27 -11C-31 -14-36 -12-37.500 -6z"/>
+        <circle class="ey" cx="-30" cy="-5" r="1.300"/><circle class="ey" cx="-23" cy="-5" r="1.300"/>
+        <ellipse class="mo" cx="-21" cy="1" rx="2.500" ry="1.900"/><circle class="bl" cx="-32" cy="-1" r="1.900"/></g>
+      <g class="hdR"><path class="fa" d="M17 -6C16 -20 38 -20 37 -6L39 10Q36 12 33 10L33 -2H21L21 10Q18 12 15 10z"/>
+        <circle class="fk" cx="27" cy="-6" r="10"/>
+        <path class="fa" d="M17.500 -7C19 -17 35 -17 36.500 -7C32 -10 27 -11 25 -13C24 -10 21 -8 17.500 -7z"/>
+        <circle class="ey" cx="24" cy="-5" r="1.300"/><circle class="ey" cx="31" cy="-5" r="1.300"/>
+        <ellipse class="mo" cx="21" cy="1" rx="2.500" ry="1.900"/><circle class="bl" cx="32" cy="-1" r="1.900"/></g>
+      <path class="fk" d="M-15 9C-15 -3 15 -3 15 9z"/><path class="ln" d="M-6 3h.1M0 0h.1M6 3h.1" style="stroke-width:1.700"/>
+      <path class="ln" d="M-16 10q2.500 3.500 5 0t5 0t5 0t5 0t5 0t5.500 0" style="stroke-width:1.700"/>
+      <rect class="fa" x="-16" y="11.500" width="32" height="6" rx="3"/><path class="lp" d="M-10 14.500h.1M-3 14h.1M4 14.800h.1M10 14h.1" style="stroke-width:1.500"/>
+      <path class="ln" d="M-14 18.500h28" style="stroke:var(--accent);stroke-width:2"/>
+      <path class="fk" d="M-15 19.500h30c0 6-30 6-30 0z"/>
+      <path class="ln arm" d="M-24 12L-12 16"/><circle class="fk" cx="-10" cy="16" r="3"/>
+      <path class="ln arm" d="M24 12L12 16"/><circle class="fk" cx="10" cy="16" r="3"/>
+    </symbol>
     <!-- ✏️ CAMINO: edita solo este d; el resto del mapa lo usa -->
     <path id="rd" d="M200 30C340 80 340 200 230 250C120 300 60 330 110 380C160 430 330 450 320 540C310 620 250 640 290 700C330 760 120 780 100 860C80 940 200 950 130 1020C90 1060 200 1090 200 1120"/>
     <mask id="rm" maskUnits="userSpaceOnUse" x="-40" y="-20" width="480" height="1200"><use id="route" href="#rd" class="route"/></mask>
@@ -140,23 +185,47 @@ footer{padding:20px 20px 60px;font-family:var(--hand);font-size:1.5rem}
   <!-- paradas: x,y deben quedar sobre el camino -->
   <g class="stop" data-i="0" tabindex="0" role="button" aria-label="Parada 1: Baldini" transform="translate(110 380)">
     <circle class="halo" r="30"/>
+    <g transform="translate(-72 -22)"><g class="scene"><use href="#eat" x="-35" y="-24" width="70" height="48"/><use href="#hrt" x="-5" y="-34" width="9" height="9"/><use href="#hrt" x="7" y="-29" width="6" height="6"/></g></g>
     <g transform="translate(-106 30) scale(.92)"><g class="art ink"><path d="M10 4h100v28H10z"/><path d="M16 10h88v18H16zM45 10v18M75 10v18M30 10v4M60 10v4M90 10v4"/><circle cx="30" cy="17" r="2.6"/><circle cx="60" cy="17" r="2.6"/><circle cx="90" cy="17" r="2.6"/><text class="sg" x="60" y="41" text-anchor="middle" font-size="11" letter-spacing="1.5">BALDINI</text><rect class="ac" x="6" y="44" width="108" height="13" rx="1"/><text class="sw" x="60" y="53.6" text-anchor="middle" font-size="7">HISTORIAS DE PIZZA</text><path d="M14 57h92v29H14zM52 86V66h16v20M22 80l3-12h8l3 12"/><path stroke-width="3" stroke-dasharray="1 5" d="M6 61h108"/><path d="M0 86h120"/></g></g>
     <circle class="pin" r="22"/><text class="num" text-anchor="middle" dy="9">1</text>
     <text class="lbl" x="34" y="-4">Baldini</text><text class="sub" x="34" y="16">Boda</text>
   </g>
   <g class="stop" data-i="1" tabindex="0" role="button" aria-label="Parada 2: El Antojo" transform="translate(290 700)">
     <circle class="halo" r="30"/>
+    <g transform="translate(58 -45)"><g class="scene"><use href="#eat" x="-35" y="-24" width="70" height="48"/><path class="ln" d="M-4 -30l-2 -4M1 -31v-5M6 -30l2 -4" style="stroke:var(--accent);stroke-width:1.600"/></g></g>
     <g transform="translate(10 24) scale(.78)"><g class="art ink"><path stroke-width="7" stroke-dasharray="1.5 4" d="M18 6h76"/><rect class="ac" x="10" y="12" width="96" height="8"/><path d="M12 20v56h92V20"/><rect class="ac" x="12" y="68" width="92" height="8"/><rect class="ac" x="31" y="20" width="5" height="48"/><rect class="ac" x="80" y="20" width="5" height="48"/><rect x="38" y="36" width="12" height="30"/><rect x="67" y="36" width="12" height="30"/><rect x="51" y="38" width="15" height="30"/><path d="M56 38v30M61 38v30"/><ellipse class="ac" cx="58.500" cy="30" rx="17" ry="9"/><text class="sw" x="58.500" y="29" text-anchor="middle" font-size="6.500">MILANESA</text><text class="sw" x="58.500" y="35" text-anchor="middle" font-size="5">DE BODEGÓN</text><rect x="88" y="38" width="12" height="24"/><rect x="16" y="38" width="10" height="24"/><text class="sg" x="95" y="31" text-anchor="middle" font-size="6">EL ANTOJO</text><path d="M2 77h116"/></g></g>
     <circle class="pin" r="22"/><text class="num" text-anchor="middle" dy="9">2</text>
     <text class="lbl" x="-34" y="-4" text-anchor="end">El Antojo</text><text class="sub" x="-34" y="16" text-anchor="end">Nuestra historia</text>
   </g>
   <g class="stop" data-i="2" tabindex="0" role="button" aria-label="Parada 3: El Club de la Milanesa" transform="translate(130 1020)">
     <circle class="halo" r="30"/>
+    <g transform="translate(160 78)"><g class="scene"><use href="#eat" x="-35" y="-24" width="70" height="48"/><use href="#spk" x="-6" y="-35" width="9" height="9"/><use href="#spk" x="8" y="-30" width="6" height="6"/></g></g>
     <g transform="translate(42 -48) scale(.95)"><g class="art ink"><path d="M4 14h112l4 14H0z"/><path stroke-width="12" stroke-dasharray="1 5" d="M6 21h108"/><rect x="22" y="0" width="76" height="13" rx="2"/><text class="sg" style="fill:var(--accent-t)" x="60" y="9.500" text-anchor="middle" font-size="6.400">EL CLUB DE LA MILANESA</text><path d="M10 28v52M60 28v52M110 28v52M10 34q25 9 50 0t50 0"/><g stroke-width=".8"><circle class="ac" cx="22" cy="38" r="1.800"/><circle class="ac" cx="35" cy="39" r="1.800"/><circle class="ac" cx="48" cy="38" r="1.800"/><circle class="ac" cx="72" cy="38" r="1.800"/><circle class="ac" cx="85" cy="39" r="1.800"/><circle class="ac" cx="98" cy="38" r="1.800"/></g><path d="M22 60h22M26 60v18M40 60v18M16 56v22M16 68h8M24 68v10M68 60h22M72 60v18M86 60v18M98 56v22M98 68h-8M90 68v10"/><path d="M0 80h120M30 90l-5-10M30 90l1-12M30 90l7-9M92 90l-5-10M92 90l1-12M92 90l7-9"/></g></g>
     <circle class="pin" r="22"/><text class="num" text-anchor="middle" dy="9">3</text>
     <text class="lbl" x="-34" y="-30" text-anchor="end">El Club</text><text class="lbl" x="-34" y="-6" text-anchor="end">de la</text><text class="lbl" x="-34" y="18" text-anchor="end">Milanesa</text><text class="sub" x="-34" y="40" text-anchor="end">Mesa de regalos</text>
   </g>
-  <circle class="walker" id="walker" r="9" cx="200" cy="30"/>
+  <!-- ✏️ Rodrigo y Charo de la mano (recorren el camino al hacer scroll) -->
+  <g class="walker" id="walker" transform="translate(200 20)" style="opacity:0"><g transform="scale(1.05)"><g class="wk">
+    <g class="lg lA"><path class="ln" d="M-14 11V21" style="stroke-width:3.500"/><ellipse class="fk" cx="-14.500" cy="22.500" rx="3.600" ry="2"/></g>
+    <g class="lg lB"><path class="ln" d="M-8 11V21" style="stroke-width:3.500"/><ellipse class="fk" cx="-8.500" cy="22.500" rx="3.600" ry="2"/></g>
+    <g class="lg lB"><path class="ln" d="M8 11V21" style="stroke-width:3.500"/><ellipse class="fk" cx="7.500" cy="22.500" rx="3.600" ry="2"/></g>
+    <g class="lg lA"><path class="ln" d="M14 11V21" style="stroke-width:3.500"/><ellipse class="fk" cx="13.500" cy="22.500" rx="3.600" ry="2"/></g>
+    <rect class="fi" x="-19" y="-8" width="16" height="20" rx="5"/><path class="lp" d="M-18 0h14M-18 6h14"/>
+    <rect class="fi" x="3" y="-8" width="16" height="20" rx="5"/><path class="lp" d="M4 0h14M4 6h14"/>
+    <path class="ln arm" d="M-18 -3L-22 7"/><circle class="fk" cx="-22" cy="9" r="2.500"/>
+    <path class="ln arm" d="M18 -3L22 7"/><circle class="fk" cx="22" cy="9" r="2.500"/>
+    <path class="ln arm" d="M-4 -3L-1 7"/><path class="ln arm" d="M4 -3L1 7"/><circle class="fk" cx="0" cy="8.500" r="2.800"/>
+    <path class="fa" d="M1.500 -17C1 -31 21 -31 20.500 -17L22 -3Q20 -1 17 -3L17.500 -11H4.500L5 -3Q2 -1 0 -3z"/>
+    <circle class="fk" cx="-11" cy="-18" r="9"/>
+    <path class="fi" d="M-20.500 -18C-21 -30-1 -30-1.500 -18C-3 -22-8 -24-11 -22C-14 -25-18 -23-20.500 -18z"/>
+    <circle class="ey" cx="-14.500" cy="-17" r="1.200"/><circle class="ey" cx="-7.500" cy="-17" r="1.200"/>
+    <path class="ln" d="M-14.500 -13q3.500 3.500 7 0" style="stroke-width:1.500"/><circle class="bl" cx="-16.500" cy="-14" r="1.700"/>
+    <circle class="fk" cx="11" cy="-18" r="9"/>
+    <path class="fa" d="M2 -19C3 -28 19 -28 20 -19C16 -22 11 -23 9 -24C8 -21 5 -20 2 -19z"/>
+    <circle class="ey" cx="7.500" cy="-17" r="1.200"/><circle class="ey" cx="14.500" cy="-17" r="1.200"/>
+    <path class="ln" d="M7.500 -13q3.500 3.500 7 0" style="stroke-width:1.500"/><circle class="bl" cx="17" cy="-14" r="1.700"/>
+    <g class="hrtb"><use href="#hrt" x="-4" y="-40" width="8" height="8"/></g>
+  </g></g></g>
 </svg>
 </main>
 
@@ -198,12 +267,12 @@ function update(){
   const max=Math.max(1,Math.min(can,mapBottom-innerHeight+80));
   const p=(RM||can<40)?1:Math.min(1,Math.max(0,sc/max));
   route.style.strokeDashoffset=len*(1-p);
-  const pt=rd.getPointAtLength(p*len); walker.setAttribute('cx',pt.x); walker.setAttribute('cy',pt.y);
+  const pt=rd.getPointAtLength(p*len); walker.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+(pt.y-12).toFixed(1)+')');
   walker.style.opacity=(RM||p<.004)?0:1;
   stops.forEach((s,i)=>s.classList.toggle('on',p>=fr[i]-.01));
 }
 let tick=false;
-addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});
+let idle;addEventListener('scroll',()=>{walker.classList.add('go');clearTimeout(idle);idle=setTimeout(()=>walker.classList.remove('go'),160);if(!tick){tick=true;requestAnimationFrame(()=>{update();tick=false})}},{passive:true});
 addEventListener('resize',update); update();
 
 /* ✏️ INICIO: lo que se abre al tocar "Inicio". photo = ruta de la foto (vacío = marco "Tu foto aquí") */
@@ -229,10 +298,10 @@ const DECOS=[
  {t:'leaf',x:13,y:208,s:1},
  {t:'flower',x:81,y:242,s:1},
  {t:'mtn',x:278,y:260,s:1},
- {t:'tree',x:6,y:278,s:1.1},
+ {t:'tree',x:16,y:533,s:1.1},
  {t:'pine',x:365,y:283,s:0.9},
  {t:'flower',x:184,y:303,s:1},
- {t:'pine',x:12,y:339,s:0.9},
+ {t:'pine',x:330,y:369,s:0.9},
  {t:'flower',x:332,y:459,s:1},
  {t:'flower',x:79,y:506,s:1},
  {t:'mtn',x:129,y:520,s:1.1,photo:'fotos/inicio.jpg',title:'Un recuerdo nuestro'},
@@ -240,7 +309,7 @@ const DECOS=[
  {t:'leaf',x:236,y:570,s:1},
  {t:'pine',x:184,y:590,s:0.9},
  {t:'mtn',x:50,y:605,s:1.1},
- {t:'bush',x:310,y:654,s:1},
+ {t:'bush',x:333,y:1031,s:1},
  {t:'bush',x:16,y:683,s:1},
  {t:'tree',x:36,y:723,s:1,photo:'fotos/inicio.jpg',title:'Un recuerdo nuestro'},
  {t:'flower',x:117,y:756,s:1},
