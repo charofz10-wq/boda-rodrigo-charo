@@ -364,10 +364,17 @@ const STORY={
  title:'Nuestra historia',
  intro:'Cada camino empieza con un primer paso. Este es el nuestro.',
  moments:[
-  {when:'Año / fecha',title:'Cómo nos conocimos',text:'Cuenten aquí cómo se cruzaron sus caminos por primera vez…',photo:''},
-  {when:'Año / fecha',title:'Nuestra primera cita',text:'Ese día en que todo empezó a sentirse distinto…',photo:''},
-  {when:'Año / fecha',title:'Cuando supimos que era para siempre',text:'Un viaje, una mudanza, un momento que lo cambió todo…',photo:''},
-  {when:'Año / fecha',title:'La propuesta',text:'La pregunta más linda de todas, y un sí enorme.',photo:''}
+  {when:'Fines de 2018',title:'Empezó nuestra amistad',text:'Si bien nos conocemos hace muuucho tiempo, a fines de 2018 empezó nuestra amistad, junto a estos locos 😄',photos:['fotos/h01.jpg']},
+  {when:'Principios de 2021',title:'Otra forma de mirarnos',text:'Algunas cositas empezaron a cambiar y esa amistad empezó a verse con otros ojos 👀',photos:['fotos/h02.jpg']},
+  {when:'26/05/2022',title:'La pregunta',text:'Después de cenar unas ricas milanesas en “El Club de la Milanesa” 🥪, Charo (porque si fuese por Rodrigo, todavía seguiríamos solo como amigos 😅) preguntó si pasaba algo más con el vínculo… y así empezó esta hermosa relación 💛',photos:['fotos/h03.jpg']},
+  {when:'15/08/2022',title:'Noviazgo',text:'Y desde acá, ya como novios 🥰',photos:['fotos/h04.jpg']},
+  {when:'Primeras vacaciones',title:'¡Campeones del Mundo!',text:'Nuestras primeras vacaciones juntos y… ¡campeones del mundo! 🏆🇦🇷',photos:['fotos/h05.jpg']},
+  {when:'Logros',title:'Acompañándonos en cada logro',text:'Festejando juntos distintos logros, como la recibida de Charo 🎓👩‍⚕️',photos:['fotos/h06.jpg','fotos/h07.jpg']},
+  {when:'Desde el primer día',title:'Fan n.º 1',text:'Fan n.º 1 desde el primer día: en las buenas, pero en las malas mucho más 📣💪',photos:['fotos/h08.jpg']},
+  {when:'Visita a EE. UU.',title:'Conociendo la vida de Charo',text:'Conociendo parte de la vida de Charo en nuestra visita a Estados Unidos 🗽✈️',photos:['fotos/h09.jpg']},
+  {when:'Convivencia',title:'¡Casita nueva!',text:'Casita nueva 😍 y comienzo de la convivencia 🔑🏠',photos:['fotos/h10.jpg']},
+  {when:'Nuestras raíces',title:'Gallegas y francesas',text:'Conociendo nuestras raíces gallegas 🇪🇸 y francesas 🇫🇷',photos:['fotos/h11.jpg']},
+  {when:'14/02/2026',title:'La propuesta',text:'Propuesta de casamiento 💍 ¡y un sí enorme! 💖',photos:['fotos/h12.jpg']}
  ],
  closing:'Y ahora queremos celebrarlo con ustedes.'
 };
@@ -386,7 +393,7 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const sheetBtns=()=>'<div class="btns"><button class="btn alt" data-close>Cerrar</button></div>';
 function storyHTML(){
  return `<div class="step">Parada 1 · Baldini</div><h2>${esc(STORY.title)}</h2><p>${esc(STORY.intro)}</p>`+
-  STORY.moments.map((m,i)=>`<section class="mom"><figure class="pol" style="--r:${i%2?2.5:-2.5}deg">${m.photo?`<img src="${esc(m.photo)}" alt="${esc(m.title)}" loading="lazy">`:'<div class="ph">Tu foto aquí</div>'}</figure><div class="when">${esc(m.when)}</div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></section>`).join('')+
+  STORY.moments.map((m,i)=>`<section class="mom">${(m.photos||[]).map((ph,j)=>`<figure class="pol" style="--r:${(i+j)%2?2.5:-2.5}deg"><img src="${esc(ph)}" alt="${esc(m.title)}" loading="lazy"></figure>`).join('')}<div class="when">${esc(m.when)}</div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></section>`).join('')+
   `<p class="end">${esc(STORY.closing)}</p>`+sheetBtns();
 }
 function giftsHTML(){
