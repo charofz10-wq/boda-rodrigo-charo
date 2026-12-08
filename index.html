@@ -409,7 +409,7 @@ const WEDDING={
  when:'Sábado 27 de marzo de 2027',
  arrive:'17:45 hs',
  start:'18:00 hs',
- place:'La Lonja',
+ place:'Espacio Pilar II',
  addr:'Chile 1963, La Lonja, Pilar, Buenos Aires',
  dress:'Elegante',
  note:'Te pedimos llegar a las 17:45 hs para recibirte con calma: la ceremonia empieza a las 18:00 hs en punto. ✨'
@@ -429,7 +429,7 @@ function weddingHTML(){
  `<div class="cd" id="cd" role="timer" aria-label="Cuenta regresiva para la boda"><div><b>--</b><span>días</span></div><div><b>--</b><span>horas</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>seg</span></div></div>`+
  `<ul class="det">`+
  `<li><span class="ic">🕔</span><div><small>Hora</small>Recepción ${esc(WEDDING.arrive)}<br><em>Ceremonia y comienzo de la fiesta: ${esc(WEDDING.start)}</em></div></li>`+
- `<li><span class="ic">📍</span><div><small>Dirección</small>${esc(WEDDING.addr)}</div></li>`+
+ `<li><span class="ic">📍</span><div><small>Lugar</small><strong>${esc(WEDDING.place)}</strong><br>${esc(WEDDING.addr)}</div></li>`+
  `<li><span class="ic">👗</span><div><small>Vestimenta</small>${esc(WEDDING.dress)} 🤵👗</div></li>`+
  `</ul><p>${esc(WEDDING.note)}</p>`+
  `<div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">📍 Google Maps</a><a class="btn" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">🚗 Waze</a></div>`+sheetBtns();
