@@ -101,7 +101,7 @@ footer{padding:20px 20px 70px;font-family:var(--hand);font-size:1.5rem}
 #sheet .m{padding:28px 22px 26px}
 .mom{margin:28px 0 8px}
 .pol{margin:0 auto 14px;background:#fff;padding:10px 10px 30px;width:min(80%,300px);transform:rotate(var(--r));box-shadow:0 6px 16px rgba(0,0,0,.25);border:1px solid var(--soft)}
-.pol img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pol img{display:block;width:auto;height:auto;max-width:100%;max-height:56vh;margin:0 auto}
 .ph{aspect-ratio:4/3;display:grid;place-items:center;border:2px dashed var(--ink);font-family:var(--hand);font-size:1.4rem;color:#1a1816;background:#e9e0c6}
 .when{font-family:var(--hand);color:var(--accent-t);font-size:1.4rem}
 .m h3{font-family:var(--hand);font-size:2rem;margin:.1em 0}
@@ -131,7 +131,7 @@ footer{padding:20px 20px 70px;font-family:var(--hand);font-size:1.5rem}
   <p class="date">Sábado 27 de marzo de 2027 · Pilar</p> <!-- ✏️ fecha -->
   <blockquote class="quote">“Entre caricias que traslucían dulzura y sinceridad, ambos renovaron sus promesas de amor eterno bajo los auspicios de una nueva comprensión, basada en una mutua solidaridad espiritual”</blockquote> <!-- ✏️ frase -->
   <p class="hint">Bienvenidos a nuestro tour de la milanesa ↓</p>
-  <p class="hint2">Toca cada parada, cada árbol y cada montaña del mapa para descubrir más.</p>
+  <p class="hint2">Toca cada parada y los árboles con puntito bordó para descubrir más.</p>
 </header>
 
 <main>
@@ -291,40 +291,41 @@ const INICIO={
  ],
  closing:'Sigue el camino y mira por dónde nos llevó.'
 };
-/* ✏️ DECORACIONES clickeables. t = tipo (tree, pine, mtn, bush, flower, leaf), x,y = posición en el mapa, s = tamaño (opcional).
-   En cada una puedes agregar title, text y photo (ej. 'fotos/02.jpg'). Sin photo se ve el marco "Tu foto aquí". */
+/* ✏️ DECORACIONES. t = tipo (tree, pine, mtn, bush, flower, leaf), x,y = posición en el mapa, s = tamaño (opcional).
+   Las que tienen photo son clickeables (con puntito bordó) y abren la foto con title y text (opcional).
+   Las que no tienen photo quedan solo de adorno. Para sumar una foto: agrega photo:'fotos/archivo.jpg' y title:'...'. */
 const DECOS=[
- {t:'tree',x:30,y:87,s:1},
+ {t:'tree',x:30,y:87,s:1,photo:'fotos/almuerzo.jpg',title:'Primer almuerzo familiar'},
  {t:'tree',x:363,y:90,s:1},
- {t:'mtn',x:81,y:100,s:1.1,photo:'fotos/inicio.jpg',title:'Un recuerdo nuestro'},
+ {t:'mtn',x:81,y:100,s:1.1},
  {t:'pine',x:226,y:144,s:1.1},
  {t:'pine',x:159,y:174,s:0.9},
- {t:'tree',x:336,y:204,s:1},
+ {t:'tree',x:336,y:204,s:1,photo:'fotos/cumple.jpg',title:'Primer cumpleaños juntos'},
  {t:'leaf',x:13,y:208,s:1},
  {t:'flower',x:81,y:242,s:1},
  {t:'mtn',x:278,y:260,s:1},
- {t:'tree',x:16,y:533,s:1.1},
+ {t:'tree',x:16,y:533,s:1.1,photo:'fotos/casamiento.jpg',title:'Primer casamiento juntos',text:'El de Sofi y Eitu ♥'},
  {t:'pine',x:365,y:283,s:0.9},
  {t:'flower',x:24,y:915,s:1},
  {t:'pine',x:330,y:369,s:0.9},
  {t:'flower',x:332,y:459,s:1},
  {t:'flower',x:79,y:506,s:1},
- {t:'mtn',x:129,y:520,s:1.1,photo:'fotos/inicio.jpg',title:'Un recuerdo nuestro'},
+ {t:'mtn',x:129,y:520,s:1.1},
  {t:'leaf',x:367,y:528,s:1},
  {t:'leaf',x:236,y:570,s:1},
  {t:'pine',x:184,y:590,s:0.9},
  {t:'mtn',x:50,y:605,s:1.1},
  {t:'bush',x:254,y:531,s:1},
  {t:'bush',x:16,y:683,s:1},
- {t:'tree',x:36,y:723,s:1,photo:'fotos/inicio.jpg',title:'Un recuerdo nuestro'},
+ {t:'tree',x:36,y:723,s:1},
  {t:'flower',x:117,y:756,s:1},
  {t:'pine',x:226,y:792,s:1},
- {t:'tree',x:31,y:838,s:0.9},
- {t:'tree',x:233,y:850,s:0.9},
+ {t:'tree',x:31,y:838,s:0.9,photo:'fotos/vacaciones.jpg',title:'Primeras vacaciones juntos'},
+ {t:'tree',x:233,y:850,s:0.9,photo:'fotos/oficina.jpg',title:'Visita a la oficina (in fraganti)'},
  {t:'tree',x:351,y:868,s:1.1},
  {t:'bush',x:153,y:876,s:1},
  {t:'bush',x:323,y:959,s:1},
- {t:'tree',x:363,y:1064,s:1}
+ {t:'tree',x:363,y:1064,s:1,photo:'fotos/artistas.jpg',title:'“Artistas”'}
 ];
 const SYM={tree:[30,44],pine:[28,46],mtn:[70,44],bush:[36,22],flower:[18,30],leaf:[20,30]};
 const DOT={tree:[.88,.1],pine:[.78,.22],mtn:[.37,-.02],bush:[.86,.12],flower:[.88,.1],leaf:[.9,.12]};
@@ -334,13 +335,14 @@ function startHTML(){
   INICIO.text.map(t=>`<p>${esc(t)}</p>`).join('')+`<p class="end">${esc(INICIO.closing)}</p><div class="btns"><button class="btn" data-close>Seguir el camino</button></div>`;
 }
 function decoHTML(i){
- const d=DECOS[i], t=d.title||'Un recuerdo nuestro';
- return `<div class="step">Nuestro camino</div><h2>${esc(t)}</h2><figure class="pol" style="--r:${i%2?2.5:-2.5}deg">${photoHTML(d.photo,t)}</figure><p>${esc(d.text||'Acá va una foto nuestra y unas palabras sobre este momento.')}</p>`+sheetBtns();
+ const d=DECOS[i], t=d.title||'Un recuerdo';
+ return `<div class="step">Nuestro camino</div><h2>${esc(t)}</h2><figure class="pol" style="--r:${i%2?2.5:-2.5}deg">${photoHTML(d.photo,t)}</figure>${d.text?`<p>${esc(d.text)}</p>`:''}`+sheetBtns();
 }
 (function(){
  const NS='http://www.w3.org/2000/svg', g0=$('decos');
  DECOS.forEach((d,i)=>{
   const [bw,bh]=SYM[d.t], k=d.s||1, w=bw*k, h=bh*k, hw=Math.max(w+10,42), hh=Math.max(h+10,42);
+  if(!d.photo){const u=document.createElementNS(NS,'use');u.setAttribute('href','#'+d.t);u.setAttribute('x',d.x);u.setAttribute('y',d.y);u.setAttribute('width',w);u.setAttribute('height',h);g0.appendChild(u);return}
   const g=document.createElementNS(NS,'g');
   g.setAttribute('class','deco'); g.setAttribute('tabindex','0'); g.setAttribute('role','button');
   g.setAttribute('aria-label','Ver un recuerdo ('+(i+1)+')'); g.setAttribute('transform','translate('+d.x+' '+d.y+')');
