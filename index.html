@@ -109,7 +109,9 @@ footer{padding:20px 20px 70px;font-family:var(--hand);font-size:1.5rem}
 .det em{font-style:normal;color:#5b5346;font-size:.92rem}
 #sheet{width:min(94vw,520px);max-height:90vh}
 #sheet .m{padding:28px 22px 26px}
-.mom{margin:28px 0 8px}
+.mom{margin:34px 0 8px}
+.mom .pol{margin-top:14px}
+.mom h3{margin-bottom:.2em}
 .pol{margin:0 auto 14px;background:#fff;padding:10px 10px 30px;width:min(80%,300px);transform:rotate(var(--r));box-shadow:0 6px 16px rgba(0,0,0,.25);border:1px solid var(--soft)}
 .pol video{display:block;width:100%;max-height:56vh;margin:0 auto;background:#000}
 .pol img{display:block;width:auto;height:auto;max-width:100%;max-height:56vh;margin:0 auto}
@@ -464,7 +466,7 @@ function weddingHTML(){
 }
 function storyHTML(){
  return `<div class="step">Parada 1 · Baldini</div><h2>${esc(STORY.title)}</h2><p>${esc(STORY.intro)}</p>`+
-  STORY.moments.map((m,i)=>`<section class="mom">${(m.photos||[]).map((ph,j)=>`<figure class="pol" style="--r:${(i+j)%2?2.5:-2.5}deg"><img src="${esc(ph)}" alt="${esc(m.title)}" loading="lazy"></figure>`).join('')}<div class="when">${esc(m.when)}</div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></section>`).join('')+
+  STORY.moments.map((m,i)=>`<section class="mom"><div class="when">${esc(m.when)}</div><h3>${esc(m.title)}</h3>${(m.photos||[]).map((ph,j)=>`<figure class="pol" style="--r:${(i+j)%2?2.5:-2.5}deg"><img src="${esc(ph)}" alt="${esc(m.title)}" loading="lazy"></figure>`).join('')}<p>${esc(m.text)}</p></section>`).join('')+
   `<p class="end">${esc(STORY.closing)}</p>`+sheetBtns();
 }
 function giftsHTML(){
