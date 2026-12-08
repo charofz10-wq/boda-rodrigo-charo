@@ -21,10 +21,7 @@ h1{font-family:var(--hand);font-weight:700;font-size:clamp(2.8rem,12vw,4.4rem);l
 .sep{width:48px;height:2px;background:var(--accent);margin:0 auto 24px}
 fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
 legend,.lab{font-family:var(--hand);font-weight:700;font-size:1.55rem;line-height:1.1;margin:0 0 8px;padding:0;display:block}
-.warm{margin-top:14px;padding:14px 16px;border:2px dashed var(--accent);border-radius:14px;background:var(--tint);font-style:italic;animation:warmIn .35s ease both}
-.warm p{margin:0 0 8px}.warm p:last-child{margin-bottom:0}
-@keyframes warmIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.warm{animation:none}}
+.foot{font-style:italic;font-size:.92rem;line-height:1.4;opacity:.85;margin:12px 2px 0}
 .hint{font-style:italic;font-size:1rem;opacity:.8;margin:-4px 0 10px}
 label.f{display:block;margin:0 0 18px}
 input[type=text]{width:100%;font:inherit;padding:12px 14px;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink)}
@@ -138,23 +135,12 @@ input[type=text]:focus-visible,.chip:has(input:focus-visible){outline:3px solid 
 
     <fieldset class="block">
       <legend>Pareja</legend>
-      <p class="hint">¿Tu pareja fue invitada por los novios? 💌</p>
+      <p class="hint">Si tu pareja fue invitada por los novios, ¿va a asistir? <b>*</b></p>
       <div class="opts row2">
-        <label class="chip"><input type="radio" name="parejaInv" value="Sí"> Sí</label>
-        <label class="chip"><input type="radio" name="parejaInv" value="No"> No</label>
+        <label class="chip"><input type="radio" name="pareja" value="Sí"> Sí</label>
+        <label class="chip"><input type="radio" name="pareja" value="No" checked> No</label>
       </div>
-      <div id="parejaNo" class="warm" hidden>
-        <p><b>Sabemos que esto puede ser difícil de leer 🥹</b></p>
-        <p>Por un tema de capacidad del salón, no pudimos invitar a todas las personas que hubiésemos querido. Pero para nosotros van a estar presentes desde el sentimiento: son personas muy especiales porque hacen felices a quienes más queremos. 💛</p>
-        <p>¡Gracias por entendernos y por acompañarnos igual!</p>
-      </div>
-      <div id="parejaSi" hidden style="margin-top:16px">
-        <p class="hint">¡Qué lindo! ¿Va a asistir? 🎉</p>
-        <div class="opts row2">
-          <label class="chip"><input type="radio" name="pareja" value="Sí"> Sí</label>
-          <label class="chip"><input type="radio" name="pareja" value="No" checked> No</label>
-        </div>
-      </div>
+      <p class="foot"><b>*</b> Por un tema de capacidad del salón, no pudimos invitar a todas las personas que hubiésemos querido. Pero para nosotros van a estar presentes desde el sentimiento: son personas muy especiales porque hacen felices a quienes más queremos. 💛</p>
       <div id="parejaBox" hidden style="margin-top:16px">
         <label class="f"><span class="lab">Nombre y apellido de tu pareja</span>
           <input type="text" id="parejaNombre" autocomplete="off" placeholder="Nombre completo"></label>
@@ -240,11 +226,6 @@ setupDiet($('dietPareja'),'Restricción alimentaria de tu pareja');
 /* mostrar / ocultar secciones */
 f.addEventListener('change',e=>{
   if(e.target.name==='asiste') $('si').hidden=e.target.value!=='Sí';
-  if(e.target.name==='parejaInv'){
-    const inv=e.target.value==='Sí';
-    $('parejaSi').hidden=!inv; $('parejaNo').hidden=inv;
-    if(!inv){f.querySelector('input[name=pareja][value="No"]').checked=true;$('parejaBox').hidden=true}
-  }
   if(e.target.name==='pareja') $('parejaBox').hidden=e.target.value!=='Sí';
   if(e.target.name==='hijos'){
     $('hijosBox').hidden=e.target.value!=='Sí';
