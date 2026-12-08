@@ -44,19 +44,72 @@ input[type=text]:focus-visible,.chip:has(input:focus-visible){outline:3px solid 
 .msg{text-align:center;margin:14px 0 0;color:#9b1c1c;font-style:italic}
 [hidden]{display:none!important}
 #thanks{text-align:center}
-#thanks h2{font-family:var(--hand);font-size:3rem;margin:.2em 0}
+#thanks h2{font-family:var(--hand);font-size:3rem;line-height:1.05;margin:.2em 0}
 .preview{white-space:pre-wrap;text-align:left;background:var(--card);border:2px dashed var(--ink);border-radius:12px;padding:12px 14px;font-size:1rem;margin:14px 0}
 .demo{font-style:italic;color:#7a4b00;background:#f6e4b8;border-radius:10px;padding:8px 12px;margin:12px 0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* caricaturas */
+.fk,.fi,.fa,.hb,.hl{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fk{fill:var(--paper)}.fi{fill:var(--ink)}.fa{fill:var(--accent)}
+/* pelo: Rodrigo castaño, Charo rubia */
+.hb{fill:#7a4f2e}.hl{fill:#e8c46a}.hb,.hl{stroke-width:1.1}
+.ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arm{stroke-width:5}
+.lp{fill:none;stroke:var(--paper);stroke-width:1.1;stroke-linecap:round}
+.ey{fill:var(--ink);stroke:none}.mo{fill:var(--ink);stroke:none}.bl{fill:var(--accent);opacity:.55;stroke:none}
+.lg{transform-box:fill-box;transform-origin:50% 0}
+.lA{animation:stepA .5s ease-in-out infinite alternate}.lB{animation:stepB .5s ease-in-out infinite alternate}
+.wk{animation:wbob .5s ease-in-out infinite alternate}
+.hrtb{transform-box:fill-box;transform-origin:center;animation:beat .9s ease-in-out infinite}
+.walker .lg,.walker .wk,.walker .hrtb{animation-play-state:paused}
+.walker.go .lg,.walker.go .wk,.walker.go .hrtb{animation-play-state:running}
+@keyframes stepA{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes stepB{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+@keyframes wbob{from{transform:translateY(0)}to{transform:translateY(-1.8px)}}
+@keyframes beat{50%{transform:scale(1.25)}}
+.hdL,.hdR{transform-box:fill-box;transform-origin:50% 100%}
+.hdL{animation:nomL .8s ease-in-out infinite alternate}.hdR{animation:nomR .8s ease-in-out .4s infinite alternate}
+@keyframes nomL{to{transform:rotate(5deg)}}@keyframes nomR{to{transform:rotate(-5deg)}}
+
+.tscene{display:block;width:min(240px,70%);margin:0 auto 6px;overflow:visible}
+#thanks p{margin:.6em auto;max-width:24em}
+#thanks .big{font-size:1.3rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="hrt" viewBox="-10 -10 20 20"><path d="M0 8C-14 -2-8 -11 0 -4C8 -11 14 -2 0 8z" style="fill:var(--accent)"/></symbol>
+    <symbol id="spk" viewBox="-7 -7 14 14"><path d="M0-6L1.500-1.500L6 0L1.500 1.500L0 6L-1.500 1.500L-6 0L-1.500-1.500z" style="fill:var(--accent)"/></symbol>
+    <!-- ✏️ CARICATURA: Rodrigo y Charo comiendo un sándwich de milanesa (se usa en cada parada) -->
+    <symbol id="eat" viewBox="-44 -30 88 60">
+      <path class="fi" d="M-40 28C-40 12-34 6-26 6S-14 12-14 28z"/><path class="lp" d="M-37 16h20M-39 23h24"/>
+      <path class="fi" d="M40 28C40 12 34 6 26 6S14 12 14 28z"/><path class="lp" d="M37 16H17M39 23H15"/>
+      <g class="hdL"><circle class="fk" cx="-27" cy="-6" r="10"/>
+        <path class="hb" d="M-37.500 -6C-38 -19-16 -19-16.500 -6C-18 -11-23 -13-27 -11C-31 -14-36 -12-37.500 -6z"/>
+        <circle class="ey" cx="-30" cy="-5" r="1.300"/><circle class="ey" cx="-23" cy="-5" r="1.300"/>
+        <ellipse class="mo" cx="-21" cy="1" rx="2.500" ry="1.900"/><circle class="bl" cx="-32" cy="-1" r="1.900"/></g>
+      <g class="hdR"><path class="hl" d="M17 -6C16 -20 38 -20 37 -6L39 10Q36 12 33 10L33 -2H21L21 10Q18 12 15 10z"/>
+        <circle class="fk" cx="27" cy="-6" r="10"/>
+        <path class="hl" d="M17.500 -7C19 -17 35 -17 36.500 -7C32 -10 27 -11 25 -13C24 -10 21 -8 17.500 -7z"/>
+        <circle class="ey" cx="24" cy="-5" r="1.300"/><circle class="ey" cx="31" cy="-5" r="1.300"/>
+        <ellipse class="mo" cx="21" cy="1" rx="2.500" ry="1.900"/><circle class="bl" cx="32" cy="-1" r="1.900"/></g>
+      <path class="fk" d="M-15 9C-15 -3 15 -3 15 9z"/><path class="ln" d="M-6 3h.1M0 0h.1M6 3h.1" style="stroke-width:1.700"/>
+      <path class="ln" d="M-16 10q2.500 3.500 5 0t5 0t5 0t5 0t5 0t5.500 0" style="stroke-width:1.700"/>
+      <rect class="fa" x="-16" y="11.500" width="32" height="6" rx="3"/><path class="lp" d="M-10 14.500h.1M-3 14h.1M4 14.800h.1M10 14h.1" style="stroke-width:1.500"/>
+      <path class="ln" d="M-14 18.500h28" style="stroke:var(--accent);stroke-width:2"/>
+      <path class="fk" d="M-15 19.500h30c0 6-30 6-30 0z"/>
+      <path class="ln arm" d="M-24 12L-12 16"/><circle class="fk" cx="-10" cy="16" r="3"/>
+      <path class="ln arm" d="M24 12L12 16"/><circle class="fk" cx="10" cy="16" r="3"/>
+    </symbol>
+</defs></svg>
 <main>
 <a class="back" href="index.html">← Volver al mapa</a>
+<div id="head">
 <h1>¿Nos acompañás?</h1>
 <p class="lead">Contanos si venís y cómo cuidarte en la mesa. Nos ayuda muchísimo a organizar todo con cariño.</p>
 <div class="sep"></div>
+</div>
 
 <!-- ===== HTML DEL FORMULARIO ===== -->
 <form id="f" novalidate autocomplete="on">
@@ -112,8 +165,9 @@ input[type=text]:focus-visible,.chip:has(input:focus-visible){outline:3px solid 
 </form>
 
 <section id="thanks" hidden aria-live="polite">
+  <svg class="tscene" viewBox="0 0 88 60" aria-hidden="true"><use href="#eat" width="88" height="60"/><use href="#hrt" x="35" y="1" width="9" height="9"/><use href="#hrt" x="47" y="5" width="6" height="6"/></svg>
   <h2 id="tt">¡Gracias! ♥</h2>
-  <p id="tp"></p>
+  <div id="tp"></div>
   <div class="demo" id="demo" hidden>Modo prueba: el envío todavía no está conectado, así que esta respuesta no le llegó a nadie. Completá FORM al inicio del script (ver instrucciones).</div>
   <div class="preview" id="pv" hidden></div>
   <p><a class="btn" href="index.html" style="text-decoration:none;display:inline-block">Volver al mapa</a></p>
@@ -241,10 +295,17 @@ f.addEventListener('submit',async e=>{
   btn.disabled=false; btn.textContent='Enviar confirmación';
   if(!ok){$('msg').textContent='No pudimos enviarlo. Probá de nuevo en un momento.';return}
   f.hidden=true;
-  $('tt').textContent=d.asiste==='Sí'?'¡Gracias, '+d.nombre.split(' ')[0]+'! ♥':'Gracias por avisarnos ♥';
-  $('tp').textContent=d.asiste==='Sí'
-    ?(FORM.web3formsKey||demo?'Recibimos tu confirmación. ¡Nos vemos el 27 de marzo en Pilar!':'Se abrió WhatsApp con tu respuesta: tocá Enviar para que nos llegue. ¡Nos vemos el 27 de marzo en Pilar!')
-    :(FORM.web3formsKey||demo?'Lamentamos que no puedas venir. ¡Te vamos a extrañar!':'Se abrió WhatsApp con tu respuesta: tocá Enviar para que nos llegue.');
+  const first=d.nombre.split(' ')[0], si=d.asiste==='Sí';
+  $('tt').textContent=si?'¡Gracias, '+first+'! ♥':'Gracias por avisarnos, '+first+' ♥';
+  const ps=[
+    'Gracias por tomarte el tiempo de contarnos.',
+    si?'Saber esto es de sumo valor para nosotros: nos permite organizar todo con mucho amor para que sea una hermosa fiesta.'
+      :'Saber esto nos ayuda mucho a organizar todo con amor. Te vamos a extrañar, y esperamos poder celebrar juntos muy pronto.'
+  ];
+  if(si) ps.push('¡Nos vemos el 27 de marzo en Pilar!');
+  if(!FORM.web3formsKey&&!demo&&FORM.whatsapp) ps.push('Se abrió WhatsApp con tu respuesta: tocá Enviar para que nos llegue.');
+  $('tp').textContent=''; ps.forEach((t,i)=>{const p=document.createElement('p'); p.textContent=t; if(i===0||(si&&i===2))p.className='big'; $('tp').appendChild(p)});
+  $('head').hidden=true;
   $('demo').hidden=!demo; $('pv').hidden=!demo; if(demo)$('pv').textContent=text;
   $('thanks').hidden=false; scrollTo(0,0);
 });
