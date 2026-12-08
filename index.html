@@ -36,8 +36,10 @@ svg.map{width:100%;height:auto;display:block;overflow:visible}
 .route{fill:none;stroke:#fff;stroke-width:44;stroke-linecap:butt;stroke-linejoin:round}
 .walker{pointer-events:none;transition:opacity .3s}
 /* caricaturas */
-.fk,.fi,.fa{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fk,.fi,.fa,.hb,.hl{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .fk{fill:var(--paper)}.fi{fill:var(--ink)}.fa{fill:var(--accent)}
+/* pelo: Rodrigo castaño, Charo rubia */
+.hb{fill:#7a4f2e}.hl{fill:#e8c46a}.hb,.hl{stroke-width:1.1}
 .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .arm{stroke-width:5}
 .lp{fill:none;stroke:var(--paper);stroke-width:1.1;stroke-linecap:round}
@@ -146,12 +148,12 @@ footer{padding:20px 20px 60px;font-family:var(--hand);font-size:1.5rem}
       <path class="fi" d="M-40 28C-40 12-34 6-26 6S-14 12-14 28z"/><path class="lp" d="M-37 16h20M-39 23h24"/>
       <path class="fi" d="M40 28C40 12 34 6 26 6S14 12 14 28z"/><path class="lp" d="M37 16H17M39 23H15"/>
       <g class="hdL"><circle class="fk" cx="-27" cy="-6" r="10"/>
-        <path class="fi" d="M-37.500 -6C-38 -19-16 -19-16.500 -6C-18 -11-23 -13-27 -11C-31 -14-36 -12-37.500 -6z"/>
+        <path class="hb" d="M-37.500 -6C-38 -19-16 -19-16.500 -6C-18 -11-23 -13-27 -11C-31 -14-36 -12-37.500 -6z"/>
         <circle class="ey" cx="-30" cy="-5" r="1.300"/><circle class="ey" cx="-23" cy="-5" r="1.300"/>
         <ellipse class="mo" cx="-21" cy="1" rx="2.500" ry="1.900"/><circle class="bl" cx="-32" cy="-1" r="1.900"/></g>
-      <g class="hdR"><path class="fa" d="M17 -6C16 -20 38 -20 37 -6L39 10Q36 12 33 10L33 -2H21L21 10Q18 12 15 10z"/>
+      <g class="hdR"><path class="hl" d="M17 -6C16 -20 38 -20 37 -6L39 10Q36 12 33 10L33 -2H21L21 10Q18 12 15 10z"/>
         <circle class="fk" cx="27" cy="-6" r="10"/>
-        <path class="fa" d="M17.500 -7C19 -17 35 -17 36.500 -7C32 -10 27 -11 25 -13C24 -10 21 -8 17.500 -7z"/>
+        <path class="hl" d="M17.500 -7C19 -17 35 -17 36.500 -7C32 -10 27 -11 25 -13C24 -10 21 -8 17.500 -7z"/>
         <circle class="ey" cx="24" cy="-5" r="1.300"/><circle class="ey" cx="31" cy="-5" r="1.300"/>
         <ellipse class="mo" cx="21" cy="1" rx="2.500" ry="1.900"/><circle class="bl" cx="32" cy="-1" r="1.900"/></g>
       <path class="fk" d="M-15 9C-15 -3 15 -3 15 9z"/><path class="ln" d="M-6 3h.1M0 0h.1M6 3h.1" style="stroke-width:1.700"/>
@@ -215,13 +217,13 @@ footer{padding:20px 20px 60px;font-family:var(--hand);font-size:1.5rem}
     <path class="ln arm" d="M-18 -3L-22 7"/><circle class="fk" cx="-22" cy="9" r="2.500"/>
     <path class="ln arm" d="M18 -3L22 7"/><circle class="fk" cx="22" cy="9" r="2.500"/>
     <path class="ln arm" d="M-4 -3L-1 7"/><path class="ln arm" d="M4 -3L1 7"/><circle class="fk" cx="0" cy="8.500" r="2.800"/>
-    <path class="fa" d="M1.500 -17C1 -31 21 -31 20.500 -17L22 -3Q20 -1 17 -3L17.500 -11H4.500L5 -3Q2 -1 0 -3z"/>
+    <path class="hl" d="M1.500 -17C1 -31 21 -31 20.500 -17L22 -3Q20 -1 17 -3L17.500 -11H4.500L5 -3Q2 -1 0 -3z"/>
     <circle class="fk" cx="-11" cy="-18" r="9"/>
-    <path class="fi" d="M-20.500 -18C-21 -30-1 -30-1.500 -18C-3 -22-8 -24-11 -22C-14 -25-18 -23-20.500 -18z"/>
+    <path class="hb" d="M-20.500 -18C-21 -30-1 -30-1.500 -18C-3 -22-8 -24-11 -22C-14 -25-18 -23-20.500 -18z"/>
     <circle class="ey" cx="-14.500" cy="-17" r="1.200"/><circle class="ey" cx="-7.500" cy="-17" r="1.200"/>
     <path class="ln" d="M-14.500 -13q3.500 3.500 7 0" style="stroke-width:1.500"/><circle class="bl" cx="-16.500" cy="-14" r="1.700"/>
     <circle class="fk" cx="11" cy="-18" r="9"/>
-    <path class="fa" d="M2 -19C3 -28 19 -28 20 -19C16 -22 11 -23 9 -24C8 -21 5 -20 2 -19z"/>
+    <path class="hl" d="M2 -19C3 -28 19 -28 20 -19C16 -22 11 -23 9 -24C8 -21 5 -20 2 -19z"/>
     <circle class="ey" cx="7.500" cy="-17" r="1.200"/><circle class="ey" cx="14.500" cy="-17" r="1.200"/>
     <path class="ln" d="M7.500 -13q3.500 3.500 7 0" style="stroke-width:1.500"/><circle class="bl" cx="17" cy="-14" r="1.700"/>
     <g class="hrtb"><use href="#hrt" x="-4" y="-40" width="8" height="8"/></g>
