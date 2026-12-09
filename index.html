@@ -116,6 +116,7 @@ footer{padding:20px 20px 70px;font-family:var(--hand);font-size:1.5rem}
 .mom .pol{margin-top:16px;margin-bottom:6px}
 .mom h3{margin-bottom:.2em}
 .pol{margin:0 auto 14px;background:#fff;padding:10px 10px 30px;width:min(80%,300px);transform:rotate(var(--r));box-shadow:0 6px 16px rgba(0,0,0,.25);border:1px solid var(--soft)}
+.flag{height:.9em;width:auto;vertical-align:-.1em;margin:0 .1em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
 .pol video{display:block;width:100%;max-height:56vh;margin:0 auto;background:#000}
 .pol img{display:block;width:auto;height:auto;max-width:100%;max-height:56vh;margin:0 auto}
 .ph{aspect-ratio:4/3;display:grid;place-items:center;border:2px dashed var(--ink);font-family:var(--hand);font-size:1.4rem;color:#1a1816;background:#e9e0c6}
@@ -384,7 +385,7 @@ function startHTML(){
 }
 function decoHTML(i){
  const d=DECOS[i], t=d.title||'Un recuerdo';
- return `<div class="step">Nuestro camino</div><h2>${esc(t)}</h2><figure class="pol" style="--r:${i%2?2.5:-2.5}deg">${d.video?`<video src="${esc(d.video)}" ${d.poster?`poster="${esc(d.poster)}" `:''}controls playsinline preload="metadata"></video>`:photoHTML(d.photo,t)}</figure>${d.text?`<p>${esc(d.text)}</p>`:''}`+sheetBtns();
+ return `<div class="step">Nuestro camino</div><h2>${ft(t)}</h2><figure class="pol" style="--r:${i%2?2.5:-2.5}deg">${d.video?`<video src="${esc(d.video)}" ${d.poster?`poster="${esc(d.poster)}" `:''}controls playsinline preload="metadata"></video>`:photoHTML(d.photo,t)}</figure>${d.text?`<p>${ft(d.text)}</p>`:''}`+sheetBtns();
 }
 (function(){
  const NS='http://www.w3.org/2000/svg', g0=$('decos');
@@ -433,6 +434,13 @@ const GIFTS={
 };
 const sheet=$('sheet');
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Windows no dibuja las banderas emoji (muestra "ES", "FR"): las reemplazamos por imágenes SVG */
+const FLAGS={
+ '🇦🇷':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2" fill="#f6b40e"/></svg>',
+ '🇪🇸':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>',
+ '🇫🇷':'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg>'
+};
+const ft=t=>esc(t).replace(/🇦🇷|🇪🇸|🇫🇷/g,f=>'<img class="flag" alt="" src="data:image/svg+xml,'+encodeURIComponent(FLAGS[f])+'">');
 const sheetBtns=()=>'<div class="btns"><button class="btn alt" data-close>Cerrar</button></div>';
 /* ✏️ PARADA 2 · EL ANTOJO: la boda */
 const WEDDING={
@@ -469,12 +477,12 @@ function weddingHTML(){
 }
 function storyHTML(){
  return `<div class="step">Parada 1 · Baldini</div><h2>${esc(STORY.title)}</h2><p>${esc(STORY.intro)}</p>`+
-  STORY.moments.map((m,i)=>`<section class="mom"><div class="when">${esc(m.when)}</div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p>${(m.photos||[]).map((ph,j)=>`<figure class="pol" style="--r:${(i+j)%2?2.5:-2.5}deg"><img src="${esc(ph)}" alt="${esc(m.title)}" loading="lazy"></figure>`).join('')}</section>`).join('')+
+  STORY.moments.map((m,i)=>`<section class="mom"><div class="when">${esc(m.when)}</div><h3>${ft(m.title)}</h3><p>${ft(m.text)}</p>${(m.photos||[]).map((ph,j)=>`<figure class="pol" style="--r:${(i+j)%2?2.5:-2.5}deg"><img src="${esc(ph)}" alt="${esc(m.title)}" loading="lazy"></figure>`).join('')}</section>`).join('')+
   `<p class="end">${esc(STORY.closing)}</p>`+sheetBtns();
 }
 function giftsHTML(){
  return `<div class="step">Parada 3 · El Club de la Milanesa</div><h2>${esc(GIFTS.title)}</h2><p>${esc(GIFTS.text)}</p>`+
-  GIFTS.accounts.map(a=>`<div class="gift"><h3>${esc(a.label)}</h3>`+a.rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1]).replace(/\./g,'.<wbr>')}</b>${r[2]?`<button class="cp" data-v="${esc(r[1])}">Copiar</button>`:''}</div>`).join('')+'</div>').join('')+
+  GIFTS.accounts.map(a=>`<div class="gift"><h3>${ft(a.label)}</h3>`+a.rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><b>${esc(r[1]).replace(/\./g,'.<wbr>')}</b>${r[2]?`<button class="cp" data-v="${esc(r[1])}">Copiar</button>`:''}</div>`).join('')+'</div>').join('')+
   (GIFTS.links||[]).map(l=>`<p><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></p>`).join('')+
   `<p class="end">${esc(GIFTS.note)}</p>`+sheetBtns();
 }
