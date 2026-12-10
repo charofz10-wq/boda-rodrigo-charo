@@ -308,10 +308,11 @@ const fr=stops.map(s=>{const m=s.getAttribute('transform').match(/translate\(([\
 
 /* progreso 0→1: arranca en el Inicio (scroll 0) y llega al final cuando se ve el fin del camino */
 function update(){
-  const sc=scrollY, mapBottom=svg.getBoundingClientRect().bottom+sc;
+  const sc=scrollY, r=svg.getBoundingClientRect(), mapTop=r.top+sc, mapBottom=r.bottom+sc;
   const can=document.documentElement.scrollHeight-innerHeight;
-  const max=Math.max(1,Math.min(can,mapBottom-innerHeight+80));
-  const p=(RM||can<40)?1:Math.min(1,Math.max(0,sc/max));
+  const end=Math.max(1,Math.min(can,mapBottom-innerHeight+80));
+  const start=Math.min(Math.max(0,mapTop-innerHeight*.2),Math.max(0,end-200));
+  const p=(RM||can<40)?1:Math.min(1,Math.max(0,(sc-start)/(end-start)));
   route.style.strokeDashoffset=len*(1-p);
   const pt=rd.getPointAtLength(p*len); walker.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+(pt.y-12).toFixed(1)+')');
   walker.style.opacity=(RM||p<.004)?0:1;
