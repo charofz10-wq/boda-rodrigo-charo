@@ -45,6 +45,9 @@ svg.map{width:100%;height:auto;display:block;overflow:visible}
 .center{fill:none;stroke:var(--paper);stroke-width:2.6;stroke-dasharray:10 9;stroke-linejoin:round}
 .route{fill:none;stroke:#fff;stroke-width:44;stroke-linecap:butt;stroke-linejoin:round}
 .walker{pointer-events:none;transition:opacity .3s}
+.walker>g{transform-box:fill-box;transform-origin:50% 100%}
+.walker>g.pop{animation:walkpop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes walkpop{0%{transform:scale(.2)}100%{transform:scale(1.05)}}
 /* caricaturas */
 .fk,.fi,.fa,.hb,.hl{stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .fk{fill:var(--paper)}.fi{fill:var(--ink)}.fa{fill:var(--accent)}
@@ -306,6 +309,8 @@ route.style.strokeDasharray=len+' '+len;
 const fr=stops.map(s=>{const m=s.getAttribute('transform').match(/translate\(([\d.]+) ([\d.]+)\)/),x=+m[1],y=+m[2];
   let best=0,bd=1e9;for(let l=0;l<=len;l+=3){const p=rd.getPointAtLength(l),d=(p.x-x)**2+(p.y-y)**2;if(d<bd){bd=d;best=l}}return best/len});
 
+let walkerOn=false,walkerTap=false;
+function showWalker(tap){if(tap)walkerTap=true;if(walkerOn){update();return}walkerOn=true;const g=walker.firstElementChild;g.classList.remove('pop');void g.getBoundingClientRect();g.classList.add('pop');update()}
 /* progreso 0→1: arranca en el Inicio (scroll 0) y llega al final cuando se ve el fin del camino */
 function update(){
   const sc=scrollY, r=svg.getBoundingClientRect(), mapTop=r.top+sc, mapBottom=r.bottom+sc;
@@ -315,7 +320,8 @@ function update(){
   const p=(RM||can<40)?1:Math.min(1,Math.max(0,(sc-start)/(end-start)));
   route.style.strokeDashoffset=len*(1-p);
   const pt=rd.getPointAtLength(p*len); walker.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+(pt.y-12).toFixed(1)+')');
-  walker.style.opacity=(RM||p<.004)?0:1;
+  if(!walkerOn&&p>=.004)showWalker();
+  walker.style.opacity=(RM||(p<.004&&!walkerTap)||!walkerOn)?0:1;
   stops.forEach((s,i)=>s.classList.toggle('on',p>=fr[i]-.01));
 }
 let tick=false;
@@ -496,7 +502,7 @@ function giftsHTML(){
   (GIFTS.links||[]).map(l=>`<p><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></p>`).join('')+
   `<p class="end">${esc(GIFTS.note)}</p>`+sheetBtns();
 }
-sheet.addEventListener('close',()=>{sheet.querySelectorAll('video').forEach(v=>v.pause())});
+sheet.addEventListener('close',()=>{sheet.querySelectorAll('video').forEach(v=>v.pause());if(sheet.dataset.inicio){delete sheet.dataset.inicio;showWalker(true)}});
 function openSheet(h){$('sb').innerHTML=h;sheet.showModal();sheet.scrollTop=0}
 sheet.addEventListener('click',e=>{
  if(e.target===sheet||e.target.closest('[data-close]')){sheet.close();return}
@@ -507,7 +513,7 @@ sheet.addEventListener('click',e=>{
 });
 
 function open(i){
-  if(i===3){openSheet(startHTML());return}
+  if(i===3){sheet.dataset.inicio='1';openSheet(startHTML());return}
   const s=STOPS[i];
   if(i===0){openSheet(storyHTML());return}
   if(i===2){openSheet(giftsHTML());return}
